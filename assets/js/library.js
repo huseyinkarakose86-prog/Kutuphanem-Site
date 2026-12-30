@@ -107,6 +107,17 @@
  };
  let userId = null, client = null;
  document.addEventListener('DOMContentLoaded',async()=>{
+  $('bookGrid').addEventListener('click',event=>{
+   const card=event.target.closest('button[data-book-id]');
+   if(!card) return;
+   const book=booksById.get(String(card.dataset.bookId));
+   if(book){
+    try { showBookDetails(book); }
+    catch(error) { $('error').textContent='Kitap detayı açılamadı: '+(error?.message || 'Bilinmeyen hata'); }
+   }
+  });
+  $('closeBookDialog').addEventListener('click',()=>$('bookDialog').close());
+  $('bookDialog').addEventListener('click',event=>{if(event.target===$('bookDialog'))$('bookDialog').close();});
   if (!clientReady()) { $('error').textContent='Supabase bağlantısı kurulamadı.'; return; }
   client=window.kutuphanemClient;
   try {
@@ -119,9 +130,6 @@
   $('status').addEventListener('change',()=>loadBooks(true));
   $('sort').addEventListener('change',()=>loadBooks(true));
   $('loadMore').addEventListener('click',()=>loadBooks(false));
-  $('bookGrid').addEventListener('click',event=>{const card=event.target.closest('[data-book-id]');if(card){const book=booksById.get(card.dataset.bookId);if(book)showBookDetails(book);}});
-  $('closeBookDialog').addEventListener('click',()=>$('bookDialog').close());
-  $('bookDialog').addEventListener('click',event=>{if(event.target===$('bookDialog'))$('bookDialog').close();});
 
   $('signOut').addEventListener('click',async()=>{await client.auth.signOut();location.replace('giris.html');});
   client.auth.onAuthStateChange(event=>{if(event==='SIGNED_OUT')location.replace('giris.html');});
