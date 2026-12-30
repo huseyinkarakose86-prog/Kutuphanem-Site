@@ -4,10 +4,14 @@
  const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
  const payloadCover = payload => {
   if (!payload || typeof payload !== 'object') return '';
-  const candidates = [payload.coverUrl,payload.cover_url,payload.cover,payload.thumbnail,payload.imageUrl,payload.image_url,payload.image,payload.photoUrl];
-  for (const item of candidates) {
-   const value = typeof item === 'string' ? item : item && typeof item === 'object' ? (item.url || item.src || '') : '';
-   if (/^https?:\/\//i.test(value)) return value;
+  const sources = [payload,payload.book,payload.metadata,payload.details].filter(x => x && typeof x === 'object');
+  const keys = ['coverUrl','cover_url','cover','coverImage','cover_image','coverImageUrl','bookCover','thumbnail','imageUrl','image_url','image','photoUrl','imageLink'];
+  for (const source of sources) for (const key of keys) {
+   const item = source[key];
+   const value = typeof item === 'string' ? item.trim() : item && typeof item === 'object' ? String(item.url || item.src || item.thumbnail || '').trim() : '';
+   if (/^https?:\\/\\//i.test(value)) return value.replace(/^http:\\/\\//i,'https://');
+   if (/^\\/\\//.test(value)) return 'https:' + value;
+   if (/^data:image\\/(png|jpe?g|webp);base64,/i.test(value)) return value;
   }
   return '';
  };
