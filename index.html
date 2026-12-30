@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Kütüphanem — kişisel kitaplığını, okuma geçmişini ve kitap yolculuğunu tek yerde düzenle.">
+  <meta name="theme-color" content="#111827">
+  <title>Kütüphanem — Kitaplığın, yolculuğun</title>
+  <style>
+    :root{color-scheme:dark;--bg:#0b1020;--panel:#151d31;--text:#f4f6fb;--muted:#aab5ca;--accent:#d9a441;--line:#29344c}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 75% 0%,#24304b 0,transparent 38%),var(--bg);color:var(--text);font:16px/1.65 system-ui,-apple-system,Segoe UI,sans-serif}
+    a{color:inherit}.wrap{width:min(1080px,calc(100% - 40px));margin:auto}.nav{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+    .brand{font-size:1.25rem;font-weight:750;letter-spacing:.02em}.brand span{color:var(--accent)}.navlinks{display:flex;gap:22px;color:var(--muted);font-size:.93rem}.navlinks a{text-decoration:none}
+    .hero{padding:100px 0 82px;max-width:760px}.eyebrow{color:var(--accent);font-weight:700;letter-spacing:.13em;text-transform:uppercase;font-size:.78rem}
+    h1{font-size:clamp(2.7rem,7vw,5.2rem);line-height:1.06;letter-spacing:-.055em;margin:18px 0 22px}.lead{font-size:1.2rem;color:var(--muted);max-width:680px}
+    .actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:32px}.btn{display:inline-block;padding:12px 19px;border-radius:10px;text-decoration:none;font-weight:700;background:var(--accent);color:#17130a}.btn.secondary{background:transparent;color:var(--text);border:1px solid var(--line)}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;padding:10px 0 80px}.card{background:linear-gradient(145deg,#182238,var(--panel));border:1px solid var(--line);border-radius:16px;padding:24px}.card .num{color:var(--accent);font-size:.8rem;font-weight:800;letter-spacing:.1em}.card h2{font-size:1.18rem;margin:12px 0 8px}.card p{color:var(--muted);margin:0}
+    footer{border-top:1px solid var(--line);padding:25px 0 38px;color:var(--muted);font-size:.9rem;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}footer a{margin-left:16px}
+    @media(max-width:720px){.hero{padding:72px 0 55px}.grid{grid-template-columns:1fr}.navlinks{gap:12px;font-size:.82rem}}
+  </style>
+</head>
+<body>
+  <header class="wrap nav">
+    <div class="brand">Kütüphane<span>m.</span></div>
+    <nav class="navlinks" aria-label="Ana menü"><a href="#ozellikler">Özellikler</a><a href="privacy.html">Gizlilik</a></nav>
+  </header>
+  <main class="wrap">
+    <section class="hero">
+      <div class="eyebrow">Kişisel dijital kütüphanen</div>
+      <h1>Kitapların.<br>Hikâyen.<br>Senin arşivin.</h1>
+      <p class="lead">Kütüphanem, kitap koleksiyonunu ve okuma yolculuğunu düzenli, anlamlı ve erişilebilir kılmak için geliştirilen kişisel kütüphane projesidir.</p>
+      <div class="actions"><a class="btn" href="#ozellikler">Kütüphanem'i keşfet</a><a class="btn secondary" href="privacy.html">Gizlilik politikası</a></div>
+    </section>
+    <section id="ozellikler" class="grid" aria-label="Kütüphanem özellikleri">
+      <article class="card"><div class="num">01 / KOLEKSİYON</div><h2>Kitaplığını düzenle</h2><p>Kitaplarını tek bir yerde takip et, arşivini düzenli tut.</p></article>
+      <article class="card"><div class="num">02 / OKUMA GEÇMİŞİ</div><h2>Okuma yolculuğunu izle</h2><p>Okuduğun kitapları ve yıllara yayılan okuma alışkanlığını kaydet.</p></article>
+      <article class="card"><div class="num">03 / İSTATİSTİKLER</div><h2>İlerlemeni keşfet</h2><p>Kitap ve sayfa istatistikleriyle kendi okuma hikâyeni gör.</p></article>
+    </section>
+  </main>
+  <footer class="wrap"><span>© 2026 Kütüphanem</span><span><a href="privacy.html">Gizlilik Politikası</a><a href="terms.html">Kullanım Şartları</a></span></footer>
+</body>
+</html>
