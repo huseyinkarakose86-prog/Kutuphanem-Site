@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b1020">
+<title>Kitaplığım — Kütüphanem</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b1020;--panel:#151e31;--panel2:#101829;--text:#f4f6fb;--muted:#aab5ca;--gold:#d9b36c;--line:#303b52}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% 0,#29324c 0,transparent 30%),var(--bg);color:var(--text);font:15px/1.6 'DM Sans',sans-serif}
+a{color:inherit;text-decoration:none}.wrap{width:min(1240px,calc(100% - 40px));margin:auto}
+header{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.brand{font-weight:700;font-size:1.2rem}.brand span{color:var(--gold)}.nav{display:flex;gap:20px;align-items:center;color:var(--muted);font-size:.9rem}.nav a.active{color:var(--gold)}
+button,select,input{font:inherit}.out{background:transparent;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:9px 14px;cursor:pointer}
+main{padding:42px 0 70px}.eyebrow{font-size:.74rem;letter-spacing:.17em;color:var(--gold);font-weight:700}.heading{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}.heading h1{font:700 clamp(2.3rem,5vw,3.5rem)/1.12 'Playfair Display',serif;margin:8px 0}.sub{color:var(--muted);margin:0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:28px 0}.stat{background:linear-gradient(145deg,#19243a,#121a2b);border:1px solid var(--line);border-radius:15px;padding:18px 20px}.stat span{display:block;color:var(--muted);font-size:.85rem}.stat strong{display:block;font-size:1.8rem;margin-top:5px}
+.toolbar{display:grid;grid-template-columns:minmax(220px,1fr) 190px 190px;gap:12px;margin:26px 0 18px}.control{width:100%;background:#0e1728;color:var(--text);border:1px solid var(--line);border-radius:11px;padding:12px 14px;outline:none}.control:focus{border-color:var(--gold)}.countline{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:.88rem;margin:12px 2px 18px;gap:12px;flex-wrap:wrap}
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}.book{min-width:0;background:linear-gradient(155deg,#18243a,#111a2b);border:1px solid var(--line);border-radius:14px;padding:12px;transition:transform .18s,border-color .18s,box-shadow .18s}.book:hover{transform:translateY(-3px);border-color:#8b744e;box-shadow:0 14px 32px #0004}.cover{height:218px;border-radius:9px;overflow:hidden;background:linear-gradient(145deg,#2b354c,#161f32);display:flex;align-items:center;justify-content:center;margin-bottom:12px}.cover img{width:100%;height:100%;object-fit:cover}.placeholder{font:600 2.5rem 'Playfair Display';color:#d9b36c88}.book h2{font:600 1rem/1.35 'Playfair Display',serif;margin:0 0 5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.7em}.author{font-size:.82rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:0 0 10px}.meta{display:flex;gap:6px;flex-wrap:wrap}.pill{font-size:.7rem;color:#d9dfee;background:#27334a;border-radius:7px;padding:4px 7px}.pill.gold{color:#f1d49c;background:#3b3021}.empty,.loading{border:1px dashed #46516a;border-radius:15px;padding:38px;text-align:center;color:var(--muted);grid-column:1/-1}.more{display:block;margin:28px auto 0;background:var(--gold);color:#211a10;border:0;border-radius:10px;padding:12px 22px;font-weight:700;cursor:pointer}.more:disabled{opacity:.55;cursor:wait}.error{color:#ffaaaa;margin-top:15px}
+@media(max-width:1050px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.cover{height:205px}}
+@media(max-width:700px){.wrap{width:calc(100% - 24px)}.stats{grid-template-columns:1fr 1fr}.toolbar{grid-template-columns:1fr 1fr}.toolbar input{grid-column:1/-1}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.cover{height:190px}.nav{gap:12px}.nav a:not(.active){display:none}}
+@media(max-width:390px){.cover{height:160px}.stats{gap:9px}.stat{padding:13px}.stat strong{font-size:1.45rem}}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script defer src="assets/js/supabase.js"></script><script defer src="assets/js/library.js"></script>
+</head>
+<body>
+<header class="wrap"><a class="brand" href="app.html">Kütüphane<span>m.</span></a><nav class="nav"><a class="active" href="library.html">Kitaplığım</a><a href="app.html">Genel bakış</a><button class="out" id="signOut">Oturumu kapat</button></nav></header>
+<main class="wrap">
+<section class="heading"><div><div class="eyebrow">KİŞİSEL KOLEKSİYONUN</div><h1>Kitaplığım</h1><p class="sub">Raflarındaki her hikâye, tek bir yerde.</p></div></section>
+<section class="stats"><article class="stat"><span>Toplam kitap</span><strong id="totalCount">—</strong></article><article class="stat"><span>Okundu</span><strong id="readCount">—</strong></article><article class="stat"><span>Okunuyor</span><strong id="readingCount">—</strong></article></section>
+<section class="toolbar" aria-label="Kitap filtreleri"><input id="search" class="control" type="search" placeholder="Kitap veya yazar ara…" autocomplete="off"><select id="status" class="control" aria-label="Okuma durumuna göre filtrele"><option value="all">Tüm kitaplar</option><option value="read">Okunanlar</option><option value="reading">Okunuyor</option><option value="unread">Okunmayanlar</option></select><select id="sort" class="control" aria-label="Sıralama"><option value="newest">Son eklenenler</option><option value="title">Kitap adına göre</option><option value="author">Yazara göre</option><option value="rating">Puana göre</option></select></section>
+<div class="countline"><span id="resultCount">Kitaplar yükleniyor…</span><span id="accountLabel"></span></div>
+<section id="bookGrid" class="grid"><div class="loading">Kitaplığın hazırlanıyor…</div></section>
+<button id="loadMore" class="more" type="button" hidden>Daha fazla kitap göster</button><p id="error" class="error" role="status"></p>
+</main>
+</body></html>
