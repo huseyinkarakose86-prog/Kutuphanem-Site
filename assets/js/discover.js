@@ -12,7 +12,8 @@
   return {title:volume.title||b.title||'Başlıksız kitap',author:(volume.authors||b.author_name||[]).join?.(', ')||b.author_name?.join(', ')||'Yazar belirtilmemiş',isbn,page_count:Number(volume.pageCount||b.number_of_pages_median)||null,publisher:volume.publisher||b.publisher?.[0]||'',published:volume.publishedDate||String(b.first_publish_year||''),description:typeof volume.description==='string'?volume.description:'',cover_url:cover,source,source_id:String(b.id||b.key||'')};
  };
  async function catalogSearch(q){
-  const {data,error}=await client().from('public_book_catalog').select('*').or('title.ilike.%'+q+'%,author.ilike.%'+q+'%,isbn.ilike.%'+q+'%').limit(12);
+  const term=q.replace(/[,%()]/g,' ').replace(/\\s+/g,' ').trim().slice(0,100);
+  const {data,error}=await client().from('public_book_catalog').select('*').or('title.ilike.%'+term+'%,author.ilike.%'+term+'%,isbn.ilike.%'+term+'%').limit(12);
   if(error) return [];
   return (data||[]).map(x=>({...x,source:'Kütüphanem kataloğu'}));
  }
