@@ -2,10 +2,14 @@
  const $ = id => document.getElementById(id);
  const clientReady = () => window.kutuphanemClient && window.kutuphanemClient.auth;
  const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
- const payloadCover = payload => {
-  if (!payload || typeof payload !== 'object') return '';
+ const parsePayload = payload => {
+  if (typeof payload === 'string') { try { return JSON.parse(payload); } catch (_) { return {}; } }
+  return payload && typeof payload === 'object' ? payload : {};
+ };
+ const payloadCover = rawPayload => {
+  const payload = parsePayload(rawPayload);
   const sources = [payload,payload.book,payload.metadata,payload.details].filter(x => x && typeof x === 'object');
-  const keys = ['coverUrl','cover_url','cover','coverImage','cover_image','coverImageUrl','bookCover','thumbnail','imageUrl','image_url','image','photoUrl','imageLink'];
+  const keys = ['cover','coverUrl','cover_url','coverImage','cover_image','coverImageUrl','bookCover','thumbnail','imageUrl','image_url','image','photoUrl','imageLink'];
   for (const source of sources) for (const key of keys) {
    const item = source[key];
    const value = typeof item === 'string' ? item.trim() : item && typeof item === 'object' ? String(item.url || item.src || item.thumbnail || '').trim() : '';
@@ -38,7 +42,7 @@
   const author = escapeHtml(book.author || 'Yazar belirtilmemiş');
   const status = String(book.status || 'Durum belirtilmemiş');
   const statusLabel = escapeHtml(status);
-  const pages = Number(book.page_count) > 0 ? Number(book.page_count).toLocaleString('tr-TR') + ' sayfa' : '';
+  const payload = parsePayload(book.client_payload);\n  const pageCount = Number(book.page_count || payload.pages || payload.page_count || 0);\n  const pages = pageCount > 0 ? pageCount.toLocaleString('tr-TR') + ' sayfa' : '';
   const rating = Number(book.rating) > 0 ? '★ ' + escapeHtml(String(book.rating)) : '';
   const coverMarkup = cover ? '<img loading="lazy" src="' + escapeHtml(cover) + '" alt="' + title + '" onerror="this.remove();this.parentElement.innerHTML=\'<span class=&quot;placeholder&quot;>K.</span>\'">' : '<span class="placeholder">K.</span>';
   return '<article class="book"><div class="cover">' + coverMarkup + '</div><h2 title="' + title + '">' + title + '</h2><p class="author" title="' + author + '">' + author + '</p><div class="meta"><span class="pill">' + statusLabel + '</span>' + (pages ? '<span class="pill">' + pages + '</span>' : '') + (rating ? '<span class="pill gold">' + rating + '</span>' : '') + '</div></article>';
