@@ -17,8 +17,9 @@ create table if not exists public.public_book_catalog (
   updated_at timestamptz not null default now(),
   constraint public_book_catalog_page_count_positive check (page_count is null or page_count > 0)
 );
-create unique index if not exists public_book_catalog_isbn_unique
-  on public.public_book_catalog(isbn) where isbn is not null and isbn <> '';
+drop index if exists public.public_book_catalog_isbn_unique;
+create unique index public_book_catalog_isbn_unique
+  on public.public_book_catalog(isbn);
 create index if not exists public_book_catalog_title_search
   on public.public_book_catalog using gin (to_tsvector('simple', coalesce(title,'') || ' ' || coalesce(author,'')));
 alter table public.public_book_catalog enable row level security;
