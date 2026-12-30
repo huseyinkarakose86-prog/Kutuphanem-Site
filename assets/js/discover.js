@@ -59,8 +59,12 @@
    const {data:{session},error:authError}=await client().auth.getSession();if(authError)throw authError;
    if(!session){location.href='giris.html';return;}
    if(book.isbn){
-    const {error}=await client().from('public_book_catalog').upsert({title:book.title,author:book.author,isbn:book.isbn,page_count:book.page_count,publisher:book.publisher,published_date:book.published,description:book.description,cover_url:book.cover_url,source:book.source,source_id:book.source_id,created_by:session.user.id},{onConflict:'isbn'});
-    if(error)throw error;
+    const {data:existing,error:lookupError}=await client().from('public_book_catalog').select('id').eq('isbn',book.isbn).maybeSingle();
+    if(lookupError)throw lookupError;
+    if(!existing){
+     const {error:insertError}=await client().from('public_book_catalog').insert({title:book.title,author:book.author,isbn:book.isbn,page_count:book.page_count,publisher:book.publisher,published_date:book.published,description:book.description,cover_url:book.cover_url,source:book.source,source_id:book.source_id,created_by:session.user.id});
+     if(insertError && insertError.code!=='23505')throw insertError;
+    }
    }
    const payload={title:book.title,author:book.author,isbn:book.isbn,publisher:book.publisher,pages:book.page_count,page_count:book.page_count,cover_url:book.cover_url,description:book.description,source:book.source};
    const row={owner_id:session.user.id,client_book_id:'web-'+crypto.randomUUID(),title:book.title,author:book.author,isbn:book.isbn||'',publisher:book.publisher||'',page_count:book.page_count,status:'Henüz okunmadı',client_payload:payload};
