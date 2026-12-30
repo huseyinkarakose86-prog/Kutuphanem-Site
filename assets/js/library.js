@@ -9,9 +9,10 @@
   for (const source of sources) for (const key of keys) {
    const item = source[key];
    const value = typeof item === 'string' ? item.trim() : item && typeof item === 'object' ? String(item.url || item.src || item.thumbnail || '').trim() : '';
-   if (/^https?:\\/\\//i.test(value)) return value.replace(/^http:\\/\\//i,'https://');
-   if (/^\\/\\//.test(value)) return 'https:' + value;
-   if (/^data:image\\/(png|jpe?g|webp);base64,/i.test(value)) return value;
+   if (value.startsWith('https://')) return value;
+   if (value.startsWith('http://')) return 'https://' + value.slice(7);
+   if (value.startsWith('//')) return 'https:' + value;
+   if (value.startsWith('data:image/')) return value;
   }
   return '';
  };
